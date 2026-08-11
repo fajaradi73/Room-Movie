@@ -5,7 +5,8 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import androidx.core.content.ContextCompat
-import androidx.viewpager.widget.ViewPager
+import androidx.viewpager2.widget.ViewPager2
+import com.google.android.material.tabs.TabLayoutMediator
 import com.facebook.shimmer.Shimmer
 import id.fajarproject.roommovie.R
 import id.fajarproject.roommovie.databinding.ActivityCreditsBinding
@@ -52,22 +53,22 @@ class CreditsActivity : BaseActivity(), CreditsContract.View {
         }
     }
 
-    override fun setViewPager(viewPager: ViewPager) {
-        adapter = ViewPagerAdapter(
-            supportFragmentManager
-        )
+    override fun setViewPager(viewPager: ViewPager2) {
+        adapter = ViewPagerAdapter(this)
         adapter.addFrag(CreditsFragment(), getString(R.string.tab1))
         adapter.addFrag(CreditsFragment(), getString(R.string.tab2))
         viewPager.adapter = adapter
-        creditsBinding.tabs.setupWithViewPager(viewPager)
+        TabLayoutMediator(creditsBinding.tabs, viewPager) { tab, position ->
+            tab.text = adapter.getPageTitle(position)
+        }.attach()
     }
 
     lateinit var viewFragment: CreditsContract.Fragment
 
     override fun showDataSuccess(data: Credits?) {
         creditsBinding.viewpager.currentItem = 0
-        creditsBinding.viewpager.addOnPageChangeListener(object :
-            ViewPager.SimpleOnPageChangeListener() {
+        creditsBinding.viewpager.registerOnPageChangeCallback(object :
+            ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 if (position == 0) {
                     viewFragment = adapter.getItem(position) as CreditsContract.Fragment

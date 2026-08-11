@@ -47,10 +47,10 @@ class DetailBackdropsAdapter(
         Util.setViewPercents(activity, arrayOf(holder.binding.viewMovie))
         val data = list[position] ?: PicturesItem()
 
-        Glide.with(activity)
+        Glide.with(holder.itemView.context)
             .load(Constant.BASE_IMAGE + data.filePath)
             .error(R.drawable.ic_placeholder)
-            .placeholder(Util.circleLoading(activity))
+            .placeholder(Util.circleLoading(holder.itemView.context))
             .into(holder.binding.ivVideo)
         holder.binding.ivPlay.visibility   = View.GONE
         val transitionName = activity.getString(R.string.transition_title,position)

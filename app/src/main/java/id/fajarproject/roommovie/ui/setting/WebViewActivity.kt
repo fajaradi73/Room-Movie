@@ -8,6 +8,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import id.fajarproject.roommovie.R
@@ -33,6 +34,16 @@ class WebViewActivity : AppCompatActivity() {
         intentStatus = intent.getStringExtra(Constant.INTENT_STATUS)
         setToolbar()
         setWebView()
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (webViewBinding.webView.canGoBack()) {
+                    webViewBinding.webView.goBack()
+                } else {
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                }
+            }
+        })
     }
 
     private fun setToolbar() {
@@ -98,7 +109,7 @@ class WebViewActivity : AppCompatActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
-            onBackPressed()
+            onBackPressedDispatcher.onBackPressed()
         }
         return super.onOptionsItemSelected(item)
     }
@@ -107,14 +118,7 @@ class WebViewActivity : AppCompatActivity() {
         return true
     }
 
-    @Deprecated("Deprecated in Java")
-    override fun onBackPressed() {
-        if (webViewBinding.webView.canGoBack()) {
-            webViewBinding.webView.goBack()
-        } else {
-            super.onBackPressed()
-        }
-    }
+
 
     private fun injectCSS(isNightMode: Boolean) {
         if (isNightMode) {

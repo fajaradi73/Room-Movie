@@ -12,6 +12,9 @@ import id.fajarproject.roommovie.di.component.DaggerActivityComponent
 import id.fajarproject.roommovie.di.module.ActivityModule
 import id.fajarproject.roommovie.ui.base.BaseActivity
 import id.fajarproject.roommovie.util.Constant
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import id.fajarproject.roommovie.util.LoadingWebViewClient
 import id.fajarproject.roommovie.util.Util
 import id.fajarproject.roommovie.util.VideoWebChromeClient
@@ -75,20 +78,16 @@ class VideoPlayerActivity : BaseActivity() {
         webChromeClient.setOnToggledFullscreen(object :
             VideoWebChromeClient.ToggledFullscreenCallback {
             override fun toggledFullscreen(fullscreen: Boolean) {
-                // Your code to handle the full-screen change, for example showing and hiding the title bar. Example:
+                val controller = WindowCompat.getInsetsController(window, window.decorView)
                 if (fullscreen) {
                     requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-                    val attrs = window.attributes
-                    attrs.flags = attrs.flags or WindowManager.LayoutParams.FLAG_FULLSCREEN
-                    attrs.flags = attrs.flags or WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
-                    window.attributes = attrs
+                    controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                    controller.hide(WindowInsetsCompat.Type.systemBars())
+                    window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 } else {
                     requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
-                    val attrs = window.attributes
-                    attrs.flags = attrs.flags and WindowManager.LayoutParams.FLAG_FULLSCREEN.inv()
-                    attrs.flags =
-                        attrs.flags and WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON.inv()
-                    window.attributes = attrs
+                    controller.show(WindowInsetsCompat.Type.systemBars())
+                    window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 }
             }
         })

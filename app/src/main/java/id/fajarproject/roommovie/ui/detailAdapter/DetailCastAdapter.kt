@@ -50,10 +50,10 @@ class DetailCastAdapter(
         val data = list[position] ?: CreditsItem()
         holder.binding.tvName.text = data.name
         holder.binding.tvKnownFor.text = data.character
-        Glide.with(activity)
+        Glide.with(holder.itemView.context)
             .load(Constant.BASE_IMAGE + data.profilePath)
             .error(R.drawable.ic_placeholder)
-            .placeholder(Util.circleLoading(activity))
+            .placeholder(Util.circleLoading(holder.itemView.context))
             .into(holder.binding.ivProfile)
     }
 

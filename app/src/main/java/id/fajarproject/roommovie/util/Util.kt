@@ -59,7 +59,6 @@ import kotlin.math.roundToInt
  */
 
 @SuppressLint("StaticFieldLeak")
-@Suppress("DEPRECATION")
 object Util {
 
     fun getOkHttp(): OkHttpClient {
@@ -124,17 +123,9 @@ object Util {
     }
 
     fun setColorFilter(@NonNull drawable: Drawable, color: Int) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            drawable.colorFilter = BlendModeColorFilter(
-                color,
-                BlendMode.SRC_ATOP
-            )
-        } else {
-            drawable.setColorFilter(color, PorterDuff.Mode.SRC_ATOP)
-        }
+        androidx.core.graphics.drawable.DrawableCompat.setTint(drawable, color)
     }
 
-    @Suppress("DEPRECATION")
     fun isInternetAvailable(context: Context): Boolean {
         var result = false
         val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager?
@@ -469,16 +460,8 @@ object Util {
     fun startFacebook(context: Context, facebook: String): Intent? {
         val intent = Intent(Intent.ACTION_VIEW)
         try {
-            context.packageManager.getPackageInfo(Constant.packageFacebook, 0)
-            val versionCode =
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                    context.packageManager.getPackageInfo(Constant.packageFacebook, 0).longVersionCode
-                } else {
-                    context.packageManager.getPackageInfo(
-                        Constant.packageFacebook,
-                        0
-                    ).versionCode.toLong()
-                }
+            val packageInfo = context.packageManager.getPackageInfo(Constant.packageFacebook, 0)
+            val versionCode = androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(packageInfo)
             if (versionCode >= 3002850) { //newer versions of fb app
                 intent.data =
                     Uri.parse("fb://facewebmodal/f?href=${Constant.URL_FACEBOOK}${facebook}")
@@ -596,7 +579,7 @@ object Util {
                 val text: String
                 val lineEndIndex: Int
                 val obs: ViewTreeObserver = tv.viewTreeObserver
-                obs.removeGlobalOnLayoutListener(this)
+                obs.removeOnGlobalLayoutListener(this)
                 if (maxLine == 0) {
                     lineEndIndex = tv.layout.getLineEnd(0)
                     text = tv.text.subSequence(
@@ -617,7 +600,7 @@ object Util {
                 tv.movementMethod = LinkMovementMethod.getInstance()
                 tv.setText(
                     addClickablePartTextViewResizable(
-                        Html.fromHtml(tv.text.toString()), tv, lineEndIndex, expandText,
+                        androidx.core.text.HtmlCompat.fromHtml(tv.text.toString(), androidx.core.text.HtmlCompat.FROM_HTML_MODE_LEGACY), tv, lineEndIndex, expandText,
                         viewMore
                     ), TextView.BufferType.SPANNABLE
                 )
@@ -721,8 +704,8 @@ object Util {
     }
 
     fun toProperCase(s: String): String {
-        return s.substring(0, 1).toUpperCase(Locale.getDefault()) +
-                s.substring(1).toLowerCase(Locale.getDefault())
+        return s.substring(0, 1).uppercase(Locale.getDefault()) +
+                s.substring(1).lowercase(Locale.getDefault())
     }
 
     fun toProperCaseMoreThanOneWord(s: String): String? {

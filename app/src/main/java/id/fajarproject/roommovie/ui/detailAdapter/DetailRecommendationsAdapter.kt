@@ -52,10 +52,10 @@ class DetailRecommendationsAdapter(
         val data = list[position] ?: MovieItem()
         holder.binding.tvTitle.text = data.title ?: data.name ?: ""
         holder.binding.tvRatting.text = "${data.voteAverage?.times(10)} %"
-        Glide.with(activity)
+        Glide.with(holder.itemView.context)
             .load(Constant.BASE_IMAGE + data.posterPath)
             .error(R.drawable.ic_placeholder)
-            .placeholder(Util.circleLoading(activity))
+            .placeholder(Util.circleLoading(holder.itemView.context))
             .into(holder.binding.ivMovie)
     }
 

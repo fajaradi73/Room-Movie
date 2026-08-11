@@ -295,7 +295,7 @@ class SearchActivity : BaseActivity(), SearchContract.View {
             }
 
         })
-        searchBinding.searchBar.setOnHomeActionClickListener { onBackPressed() }
+        searchBinding.searchBar.setOnHomeActionClickListener { onBackPressedDispatcher.onBackPressed() }
         searchBinding.searchBar.setOnMenuItemClickListener { item ->
             if (item?.itemId == R.id.action_voice) {
                 Util.onVoiceClicked(resultLauncher)

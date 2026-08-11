@@ -8,6 +8,7 @@ import android.view.ViewTreeObserver
 import androidx.core.app.ActivityCompat
 import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.IntentCompat
 import androidx.core.util.Pair
 import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.DefaultItemAnimator
@@ -25,7 +26,6 @@ import id.fajarproject.roommovie.ui.widget.GridSpacingItemDecoration
 import id.fajarproject.roommovie.ui.widget.OnItemClickListener
 import id.fajarproject.roommovie.util.Constant
 import id.fajarproject.roommovie.util.Util
-import org.parceler.Parcels
 import javax.inject.Inject
 
 class PictureActivity : BaseActivity(), PictureContract.View {
@@ -46,7 +46,7 @@ class PictureActivity : BaseActivity(), PictureContract.View {
         setToolbar()
         setUI()
         title = intent.getStringExtra(Constant.title)
-        list = Parcels.unwrap(intent.getParcelableExtra(Constant.dataPicture))
+        list = IntentCompat.getParcelableArrayListExtra(intent, Constant.dataPicture, PicturesItem::class.java) ?: arrayListOf()
         showLoading()
         if (list.isNotEmpty()) {
             showDataSuccess(list)
@@ -127,7 +127,7 @@ class PictureActivity : BaseActivity(), PictureContract.View {
     override fun showPreviewImage(view: View, position: Int, data: MutableList<PicturesItem?>) {
         val intent = Intent(this, PreviewPictureActivity::class.java)
         intent.putExtra(Constant.position, position)
-        intent.putExtra(Constant.dataPicture, Parcels.wrap(data))
+        intent.putParcelableArrayListExtra(Constant.dataPicture, ArrayList(data))
         val p1 = Pair.create(view, ViewCompat.getTransitionName(view))
         val bundle = ActivityOptionsCompat.makeSceneTransitionAnimation(this, p1).toBundle()
 

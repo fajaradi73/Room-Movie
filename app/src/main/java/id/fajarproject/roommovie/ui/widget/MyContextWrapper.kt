@@ -1,10 +1,9 @@
 package id.fajarproject.roommovie.ui.widget
 
-import android.annotation.TargetApi
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.res.Configuration
-import android.os.Build
+import androidx.core.os.ConfigurationCompat
 import java.util.*
 
 
@@ -21,33 +20,15 @@ class MyContextWrapper(base: Context?) : ContextWrapper(base) {
             if (language != "") {
                 val locale = Locale(language)
                 Locale.setDefault(locale)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                    setSystemLocale(config, locale)
-                } else {
-                    setSystemLocaleLegacy(config, locale)
-                }
+                config.setLocale(locale)
                 config.setLayoutDirection(locale)
                 context = context.createConfigurationContext(config)
             }
             return MyContextWrapper(context)
         }
 
-        private fun getSystemLocaleLegacy(config: Configuration): Locale {
-            return config.locale
-        }
-
-        @TargetApi(Build.VERSION_CODES.N)
         fun getSystemLocale(config: Configuration): Locale {
-            return config.locales.get(0)
-        }
-
-        private fun setSystemLocaleLegacy(config: Configuration, locale: Locale?) {
-            config.locale = locale
-        }
-
-        @TargetApi(Build.VERSION_CODES.N)
-        fun setSystemLocale(config: Configuration, locale: Locale?) {
-            config.setLocale(locale)
+            return ConfigurationCompat.getLocales(config)[0] ?: Locale.getDefault()
         }
     }
 }

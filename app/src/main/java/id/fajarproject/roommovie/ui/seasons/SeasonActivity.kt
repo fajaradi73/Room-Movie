@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import androidx.core.content.ContextCompat
+import androidx.core.content.IntentCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.facebook.shimmer.Shimmer
@@ -15,7 +16,6 @@ import id.fajarproject.roommovie.models.SeasonsItem
 import id.fajarproject.roommovie.ui.base.BaseActivity
 import id.fajarproject.roommovie.util.Constant
 import id.fajarproject.roommovie.util.Util
-import org.parceler.Parcels
 
 /**
  * Create by Fajar Adi Prasetyo on 23/07/2020.
@@ -35,7 +35,7 @@ class SeasonActivity : BaseActivity(), SeasonContract.View {
         setToolbar()
         setUI()
         title = intent.getStringExtra(Constant.title)
-        list = Parcels.unwrap(intent.getParcelableExtra(Constant.season))
+        list = IntentCompat.getParcelableArrayListExtra(intent, Constant.season, SeasonsItem::class.java) ?: arrayListOf()
         showLoading()
         if (list.isNotEmpty()) {
             showDataSuccess(list)

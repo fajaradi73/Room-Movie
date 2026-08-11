@@ -65,10 +65,10 @@ class PeopleAdapter(
             val data = list[position] ?: PeopleItem()
             binding.tvName.text = data.name
             binding.tvKnownFor.text = data.knownForDepartment + " • " + getKnowFor(data.knownFor)
-            Glide.with(activity)
+            Glide.with(holder.itemView.context)
                 .load(Constant.BASE_IMAGE + data.profilePath)
                 .error(R.drawable.ic_placeholder)
-                .placeholder(Util.circleLoading(activity))
+                .placeholder(Util.circleLoading(holder.itemView.context))
                 .into(binding.ivProfile)
         } else {
             Log.d("Loading", ".....")

@@ -29,10 +29,9 @@ class BaseApp: LocaleAwareApplication() {
 
     }
 
-    @Suppress("DEPRECATION")
     private fun setup() {
         component = DaggerApplicationComponent.builder()
-            .applicationModule(ApplicationModule(this)).build()
+            .baseApp(this).build()
         component.inject(this)
     }
 

@@ -51,10 +51,10 @@ class DetailNetworkAdapter(
         position: Int
     ) {
         val data = list[position] ?: NetworksItem()
-        Glide.with(activity)
+        Glide.with(holder.itemView.context)
             .load(Constant.BASE_IMAGE + data.logoPath)
             .error(R.drawable.ic_placeholder)
-            .placeholder(Util.circleLoading(activity))
+            .placeholder(Util.circleLoading(holder.itemView.context))
             .into(holder.binding.ivPicture)
     }
 

@@ -3,13 +3,8 @@
 /local.properties
 /gradle.properties
 /gradlew.bat
-/.idea
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+.idea/
+.kotlin/
 .DS_Store
 /build
 /captures

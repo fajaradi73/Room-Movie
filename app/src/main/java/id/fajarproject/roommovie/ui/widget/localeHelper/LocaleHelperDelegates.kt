@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.content.res.Resources
+import android.os.Build
 import android.view.View
 import id.fajarproject.roommovie.R
 import java.util.*
@@ -69,15 +70,33 @@ class LocaleHelperActivityDelegateImpl : LocaleHelperActivityDelegate {
 //        refreshActivity(activity)
     }
 
-    private fun refreshActivity(activity: Activity){
-        val intent = Intent(activity,activity::class.java)
+    private fun refreshActivity(activity: Activity) {
+        val intent = Intent(activity, activity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        activity.overridePendingTransition(
-            R.anim.fade_in,
-            R.anim.fade_out
-        )
         activity.startActivity(intent)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            try {
+                activity.javaClass.getMethod(
+                    "overrideActivityTransition",
+                    Int::class.javaPrimitiveType,
+                    Int::class.javaPrimitiveType,
+                    Int::class.javaPrimitiveType
+                ).invoke(activity, 0, R.anim.fade_in, R.anim.fade_out) // 0 is OVERRIDE_TRANSITION_OPEN
+            } catch (e: Exception) {
+                // fallback
+            }
+        } else {
+            try {
+                activity.javaClass.getMethod(
+                    "overridePendingTransition",
+                    Int::class.javaPrimitiveType,
+                    Int::class.javaPrimitiveType
+                ).invoke(activity, R.anim.fade_in, R.anim.fade_out)
+            } catch (e: Exception) {
+                // fallback
+            }
+        }
     }
 }
 

@@ -1,7 +1,7 @@
 package id.fajarproject.roommovie.ui.credits
 
 import android.app.Activity
-import androidx.viewpager.widget.ViewPager
+import androidx.viewpager2.widget.ViewPager2
 import id.fajarproject.roommovie.models.Credits
 import id.fajarproject.roommovie.models.CreditsItem
 import id.fajarproject.roommovie.ui.base.BaseContract
@@ -14,7 +14,7 @@ import io.reactivex.Observable
 class CreditsContract {
 
     interface View : BaseContract.View{
-        fun setViewPager(viewPager: ViewPager)
+        fun setViewPager(viewPager: ViewPager2)
         fun showDataSuccess(data: Credits?)
         fun showDataFailed(message : String)
     }

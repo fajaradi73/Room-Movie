@@ -12,12 +12,12 @@ import javax.inject.Singleton
  * Create by Fajar Adi Prasetyo on 01/07/2020.
  */
 @Module
-class ApplicationModule(private val baseApp: BaseApp) {
+class ApplicationModule {
 
     @Provides
     @Singleton
     @PerApplication
-    fun provideApplication(): Application {
+    fun provideApplication(baseApp: BaseApp): Application {
         return baseApp
     }
 }

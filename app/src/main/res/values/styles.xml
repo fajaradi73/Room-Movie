@@ -40,6 +40,9 @@
         <item name="android:textCursorDrawable">@drawable/cursor_color</item>
         <item name="android:textColorPrimary">@color/textColorPrimary</item>
         <item name="android:textColorSecondary">@color/textColorSecondary</item>
+        <item name="android:windowDrawsSystemBarBackgrounds" tools:ignore="NewApi">true</item>
+        <item name="android:statusBarColor" tools:ignore="NewApi">@color/colorPrimary</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">true</item>
     </style>
 
     <style name="AppTheme.AppBarOverlay" parent="Theme.MaterialComponents.Light.DarkActionBar">
@@ -65,11 +68,11 @@
         <item name="android:fontFamily">@font/palatino_linotype</item>
         <item name="titleTextColor">@color/colorBlack</item>
         <item name="android:textCursorDrawable">@drawable/cursor_color</item>
-        <item name="colorPrimaryDark" tools:targetApi="23">@android:color/transparent</item>
+        <item name="colorPrimaryDark" tools:targetApi="23">@color/colorPrimaryDark</item>
         <item name="android:windowLightStatusBar" tools:targetApi="23">true</item>
-        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowTranslucentStatus">false</item>
         <item name="android:windowDrawsSystemBarBackgrounds" tools:ignore="NewApi">true</item>
-        <item name="android:statusBarColor" tools:ignore="NewApi">@android:color/transparent</item>
+        <item name="android:statusBarColor" tools:ignore="NewApi">@color/colorPrimary</item>
         <item name="android:textColorPrimary">@color/textColorPrimary</item>
         <item name="android:textColorSecondary">@color/textColorSecondary</item>
         <item name="android:windowContentTransitions">true</item>

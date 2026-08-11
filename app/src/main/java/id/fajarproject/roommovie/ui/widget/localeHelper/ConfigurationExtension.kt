@@ -2,21 +2,15 @@ package id.fajarproject.roommovie.ui.widget.localeHelper
 
 
 import android.content.res.Configuration
-import android.os.Build
+import androidx.core.os.ConfigurationCompat
 import java.util.*
 
 /**
  * Create by Fajar Adi Prasetyo on 22/07/2020.
  */
-@Suppress("DEPRECATION")
 val Configuration.currentLocale: Locale
-    get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-        locales.get(0)
-    } else {
-        locale
-    }
+    get() = ConfigurationCompat.getLocales(this)[0] ?: Locale.getDefault()
 
-@Suppress("DEPRECATION")
 fun Configuration.setCurrentLocale(locale: Locale) {
     this.setLocale(locale)
 }

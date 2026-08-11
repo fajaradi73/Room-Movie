@@ -68,10 +68,10 @@ class TvListAdapter(
                 Util.convertDate(data.firstAirDate ?: "", "yyyy-MM-dd", "dd MMMM yyyy")
             binding.tvRatting.text = data.voteAverage.toString()
             binding.tvGenre.text = setGenre(data.genresIds ?: arrayListOf())
-            Glide.with(activity)
+            Glide.with(holder.itemView.context)
                 .load(Constant.BASE_IMAGE + data.posterPath)
                 .error(R.drawable.ic_placeholder)
-                .placeholder(Util.circleLoading(activity))
+                .placeholder(Util.circleLoading(holder.itemView.context))
                 .into(binding.ivMovie)
         } else {
             Log.d("Loading", ".....")

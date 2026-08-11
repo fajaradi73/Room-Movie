@@ -50,16 +50,21 @@ class PreviewPictureAdapter(
         val transitionName = activity.getString(R.string.transition_title,position)
         ViewCompat.setTransitionName(imageView, transitionName)
         views.put(position, imageView)
+        val thumbnailRequest = Glide.with(collection.context)
+            .asDrawable()
+            .load(Constant.BASE_IMAGE + item?.filePath)
+            .sizeMultiplier(0.1f)
+
         Glide.with(collection.context)
             .load(Constant.BASE_IMAGE + item?.filePath)
             .diskCacheStrategy(DiskCacheStrategy.ALL)
-            .thumbnail(0.1f)
+            .thumbnail(thumbnailRequest)
             .placeholder(Util.circleLoading(activity))
             .listener(object : RequestListener<Drawable> {
                 override fun onLoadFailed(
                     e: GlideException?,
                     model: Any?,
-                    target: Target<Drawable>?,
+                    target: Target<Drawable>,
                     isFirstResource: Boolean
                 ): Boolean {
                     ActivityCompat.startPostponedEnterTransition(activity)
@@ -67,10 +72,10 @@ class PreviewPictureAdapter(
                 }
 
                 override fun onResourceReady(
-                    resource: Drawable?,
-                    model: Any?,
-                    target: Target<Drawable>?,
-                    dataSource: DataSource?,
+                    resource: Drawable,
+                    model: Any,
+                    target: Target<Drawable>,
+                    dataSource: DataSource,
                     isFirstResource: Boolean
                 ): Boolean {
                     if (position == currentPos) {

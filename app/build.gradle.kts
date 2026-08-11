@@ -25,8 +25,8 @@ android {
         applicationId = "id.fajarproject.roommovie"
         minSdk = 23
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.0.1-build${getDate()}"
+        versionCode = 3
+        versionName = "1.1.0-build${getDate()}"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled = true
         vectorDrawables.useSupportLibrary = true

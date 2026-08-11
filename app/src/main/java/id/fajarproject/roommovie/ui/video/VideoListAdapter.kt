@@ -49,10 +49,10 @@ class VideoListAdapter(
         position: Int
     ) {
         val data = list[position] ?: VideosItem()
-        Glide.with(activity)
+        Glide.with(holder.itemView.context)
             .load(Constant.BASE_THUMBNAIL + data.key + Constant.DEFAULT_QUALITY)
             .error(R.drawable.ic_placeholder)
-            .placeholder(Util.circleLoading(activity))
+            .placeholder(Util.circleLoading(holder.itemView.context))
             .into(holder.binding.ivVideo)
     }
 

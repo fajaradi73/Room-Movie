@@ -1,9 +1,7 @@
 package id.fajarproject.roommovie.ui.widget.localeHelper
 
-import android.annotation.TargetApi
 import android.content.Context
 import android.content.SharedPreferences
-import android.os.Build
 import java.util.*
 
 
@@ -21,10 +19,13 @@ object LocaleHelper {
 
     fun setLocale(context: Context, locale: Locale): Context {
         persist(context, locale)
+        Locale.setDefault(locale)
 
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            updateResources(context, locale)
-        } else updateResourcesLegacy(context, locale)
+        val configuration = context.resources.configuration
+        configuration.setLocale(locale)
+        configuration.setLayoutDirection(locale)
+
+        return context.createConfigurationContext(configuration)
     }
 
     fun isRTL(locale: Locale): Boolean = Locales.RTL.contains(locale.language)
@@ -48,32 +49,5 @@ object LocaleHelper {
         val language = preferences.getString(SELECTED_LANGUAGE, default.language) ?: return default
         val country = preferences.getString(SELECTED_COUNTRY, default.country) ?: return default
         return Locale(language, country)
-    }
-
-    @TargetApi(Build.VERSION_CODES.N)
-    private fun updateResources(context: Context, locale: Locale): Context {
-        Locale.setDefault(locale)
-
-        val configuration = context.resources.configuration
-        configuration.setLocale(locale)
-        configuration.setLayoutDirection(locale)
-
-        return context.createConfigurationContext(configuration)
-    }
-
-    @Suppress("DEPRECATION")
-    private fun updateResourcesLegacy(context: Context, locale: Locale): Context {
-        Locale.setDefault(locale)
-
-        val resources = context.resources
-
-        val configuration = resources.configuration
-        configuration.setCurrentLocale(locale)
-
-        configuration.setLayoutDirection(locale)
-
-        resources.updateConfiguration(configuration, resources.displayMetrics)
-
-        return context
     }
 }

@@ -17,6 +17,7 @@ import androidx.core.app.SharedElementCallback
 import androidx.core.content.ContextCompat
 import androidx.core.util.Pair
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
@@ -44,7 +45,6 @@ import id.fajarproject.roommovie.ui.widget.OnItemClickListener
 import id.fajarproject.roommovie.ui.widget.PatternEditableBuilder
 import id.fajarproject.roommovie.util.Constant
 import id.fajarproject.roommovie.util.Util
-import org.parceler.Parcels
 import java.util.regex.Pattern
 import javax.inject.Inject
 
@@ -198,7 +198,7 @@ class TvDetailActivity : BaseActivity(), TvDetailContract.View {
             tvDetailBinding.tvDetailSeason.tvFullSeason.setOnClickListener {
                 val intent = Intent(this, SeasonActivity::class.java)
                 intent.putExtra(Constant.title, data.name)
-                intent.putExtra(Constant.season, Parcels.wrap(list))
+                intent.putParcelableArrayListExtra(Constant.season, ArrayList(list))
                 startActivity(intent)
             }
         } ?: kotlin.run {
@@ -430,7 +430,7 @@ class TvDetailActivity : BaseActivity(), TvDetailContract.View {
     ) {
         val intent = Intent(this, PreviewPictureActivity::class.java)
         intent.putExtra(Constant.position, position)
-        intent.putExtra(Constant.dataPicture, Parcels.wrap(data))
+        intent.putParcelableArrayListExtra(Constant.dataPicture, ArrayList(data))
         intent.putExtra(Constant.isDetail, true)
         intent.putExtra(Constant.isBackdrops, isBackdrops)
         val p1 = Pair.create(view, ViewCompat.getTransitionName(view))
@@ -442,7 +442,7 @@ class TvDetailActivity : BaseActivity(), TvDetailContract.View {
     override fun moveToPicture(title: String, list: MutableList<PicturesItem?>) {
         val intent = Intent(this, PictureActivity::class.java)
         intent.putExtra(Constant.title, title)
-        intent.putExtra(Constant.dataPicture, Parcels.wrap(list))
+        intent.putParcelableArrayListExtra(Constant.dataPicture, ArrayList(list))
         startActivity(intent)
     }
 
@@ -657,16 +657,12 @@ class TvDetailActivity : BaseActivity(), TvDetailContract.View {
             ContextCompat.getColor(this, R.color.iconColorPrimary)
         )
 
+        window.statusBarColor = Color.TRANSPARENT
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-            window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-            window.statusBarColor = Color.parseColor("#00FFFFFF")
-            window.setFlags(
-                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES,
-                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
-            )
-            window.decorView.systemUiVisibility =
-                View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+            val attrs = window.attributes
+            attrs.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            window.attributes = attrs
         }
     }
 
@@ -697,7 +693,7 @@ class TvDetailActivity : BaseActivity(), TvDetailContract.View {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
-            onBackPressed()
+            onBackPressedDispatcher.onBackPressed()
         }
         return super.onOptionsItemSelected(item)
     }

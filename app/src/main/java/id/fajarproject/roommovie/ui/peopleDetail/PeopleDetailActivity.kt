@@ -10,6 +10,8 @@ import android.util.Log
 import android.view.View
 import android.view.WindowManager
 import androidx.core.content.ContextCompat
+import androidx.core.content.IntentCompat
+import androidx.core.view.WindowCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.facebook.shimmer.Shimmer
@@ -30,7 +32,6 @@ import id.fajarproject.roommovie.ui.widget.DialogListener
 import id.fajarproject.roommovie.ui.widget.OnItemClickListener
 import id.fajarproject.roommovie.util.Constant
 import id.fajarproject.roommovie.util.Util
-import org.parceler.Parcels
 import javax.inject.Inject
 
 class PeopleDetailActivity : BaseActivity(), PeopleDetailContract.View {
@@ -51,7 +52,7 @@ class PeopleDetailActivity : BaseActivity(), PeopleDetailContract.View {
         setToolbar()
         setUI()
         id = intent.getIntExtra(Constant.idPeople, -1)
-        listKnownForItem = Parcels.unwrap(intent.getParcelableExtra(Constant.dataKnownFor))
+        listKnownForItem = IntentCompat.getParcelableArrayListExtra(intent, Constant.dataKnownFor, KnownForItem::class.java)
 
         if (id == -1) {
             showDialogNoData("")
@@ -288,16 +289,12 @@ class PeopleDetailActivity : BaseActivity(), PeopleDetailContract.View {
             ContextCompat.getColor(this, R.color.iconColorPrimary)
         )
 
+        window.statusBarColor = Color.TRANSPARENT
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-            window.addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-            window.statusBarColor = Color.parseColor("#00FFFFFF")
-            window.setFlags(
-                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES,
-                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
-            )
-            window.decorView.systemUiVisibility =
-                View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+            val attrs = window.attributes
+            attrs.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            window.attributes = attrs
         }
     }
 

@@ -82,7 +82,7 @@ class JustifyTextView(
         }
         val gapCount = lines.length - 1
         var i = 0
-        if (lines.length > 2 && lines[0].toInt() == 12288 && lines[1].toInt() == 12288) {
+        if (lines.length > 2 && lines[0].code == 12288 && lines[1].code == 12288) {
             val substring = lines.substring(0, 2)
             val cw = StaticLayout.getDesiredWidth(substring, paint)
             canvas.drawText(substring, x, mLineY.toFloat(), paint)
