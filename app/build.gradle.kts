@@ -10,6 +10,8 @@ plugins {
     alias(libs.plugins.firebase.perf)
     alias(libs.plugins.kotlin.kapt)
     alias(libs.plugins.kotlin.parcelize)
+    alias(libs.plugins.hilt.dagger)
+    alias(libs.plugins.kotlin.ksp)
 
 }
 
@@ -35,6 +37,7 @@ android {
     buildTypes {
         getByName("release") {
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -51,6 +54,12 @@ android {
     }
     kotlinOptions {
         jvmTarget = "11"
+    }
+
+    testOptions {
+        unitTests {
+            isReturnDefaultValues = true
+        }
     }
 }
 
@@ -81,19 +90,20 @@ dependencies {
     implementation(libs.firebase.perf)
 
     testImplementation(libs.test.junit)
+    testImplementation(libs.test.mockk)
     androidTestImplementation(libs.android.test.junit)
     androidTestImplementation(libs.android.test.espresso.core)
 
     implementation(libs.shapeofview)
 
     implementation(libs.glide.core)
-    kapt(libs.glide.compiler)
+    ksp(libs.glide.compiler)
     implementation("com.github.bumptech.glide:okhttp3-integration:4.12.0") {
         exclude(group = "glide-parent")
     }
 
-    implementation(libs.butterknife.core)
-    kapt(libs.butterknife.compiler)
+//    implementation(libs.butterknife.core)
+//    kapt(libs.butterknife.compiler)
 
     implementation(libs.retrofit.core)
     implementation(libs.retrofit.adapter.rxjava2)
@@ -109,7 +119,7 @@ dependencies {
     implementation(libs.dagger.core)
     implementation(libs.dagger.android)
     implementation(libs.dagger.android.support)
-    kapt(libs.dagger.compiler)
+    ksp(libs.dagger.compiler)
     kapt(libs.dagger.android.processor)
 
 //    compileOnly(libs.jsr250.api)
@@ -136,9 +146,12 @@ dependencies {
     implementation(libs.floating.search.view)
 
     implementation(libs.parceler.api)
-    kapt(libs.parceler.impl)
+    ksp(libs.parceler.impl)
 
     implementation(libs.rey.material)
 
     implementation(libs.androidx.window)
+
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
 }

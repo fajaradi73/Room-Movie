@@ -2,6 +2,7 @@ package id.fajarproject.roommovie.ui.peopleDetail
 
 import android.app.Activity
 import id.fajarproject.roommovie.R
+import id.fajarproject.roommovie.api.ApiServiceInterface
 import id.fajarproject.roommovie.models.CreditsItem
 import id.fajarproject.roommovie.models.people.PeopleItem
 import id.fajarproject.roommovie.ui.base.BasePresenter
@@ -16,7 +17,9 @@ import kotlin.Comparator
 /**
  * Create by Fajar Adi Prasetyo on 13/07/2020.
  */
-class PeopleDetailPresenter : BasePresenter(),PeopleDetailContract.Presenter {
+class PeopleDetailPresenter(
+    api: ApiServiceInterface = ApiServiceInterface.create()
+) : BasePresenter(api), PeopleDetailContract.Presenter {
     lateinit var view: PeopleDetailContract.View
     override fun loadData(idPeople: Int) {
         view.showLoading()

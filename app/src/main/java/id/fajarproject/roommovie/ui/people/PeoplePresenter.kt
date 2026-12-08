@@ -12,10 +12,11 @@ import io.reactivex.schedulers.Schedulers
  * Create by Fajar Adi Prasetyo on 03/07/2020.
  */
 
-class PeoplePresenter : PeopleContract.Presenter {
+class PeoplePresenter(
+    private val api : ApiServiceInterface = ApiServiceInterface.create()
+) : PeopleContract.Presenter {
     private val subscriptions = CompositeDisposable()
     private lateinit var view: PeopleContract.View
-    private val api : ApiServiceInterface = ApiServiceInterface.create()
 
     override fun loadData(page : Int) {
         if (page == 1){

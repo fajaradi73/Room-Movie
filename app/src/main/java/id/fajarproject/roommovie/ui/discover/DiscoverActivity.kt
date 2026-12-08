@@ -193,7 +193,7 @@ class DiscoverActivity : BaseActivity(), DiscoverContract.Parsing, DiscoverContr
 
     override fun injectDependency() {
         val activityComponent = DaggerActivityComponent.builder()
-            .activityModule(ActivityModule(this))
+            .activityModule(ActivityModule())
             .build()
 
         activityComponent.inject(this)

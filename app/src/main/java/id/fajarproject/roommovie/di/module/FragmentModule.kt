@@ -2,6 +2,8 @@ package id.fajarproject.roommovie.di.module
 
 import dagger.Module
 import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.components.FragmentComponent
 import id.fajarproject.roommovie.api.ApiServiceInterface
 import id.fajarproject.roommovie.ui.movie.MovieContract
 import id.fajarproject.roommovie.ui.movie.MoviePresenter
@@ -15,6 +17,7 @@ import id.fajarproject.roommovie.ui.tv.TvPresenter
  * Create by Fajar Adi Prasetyo on 01/07/2020.
  */
 @Module
+@InstallIn(FragmentComponent::class)
 class FragmentModule {
 
     @Provides

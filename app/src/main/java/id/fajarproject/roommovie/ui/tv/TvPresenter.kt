@@ -11,11 +11,12 @@ import io.reactivex.schedulers.Schedulers
 /**
  * Create by Fajar Adi Prasetyo on 02/07/2020.
  */
-class TvPresenter : TvContract.Presenter {
+class TvPresenter(
+    private val api : ApiServiceInterface = ApiServiceInterface.create()
+) : TvContract.Presenter {
 
     private val subscriptions = CompositeDisposable()
     private lateinit var view: TvContract.View
-    private val api : ApiServiceInterface = ApiServiceInterface.create()
 
     override fun loadDataPopular() {
         val subscribe = api.getTvPopular(Constant.API_KEY,1).subscribeOn(Schedulers.io())

@@ -264,7 +264,7 @@ class SearchActivity : BaseActivity(), SearchContract.View {
 
     override fun injectDependency() {
         val activityComponent = DaggerActivityComponent.builder()
-            .activityModule(ActivityModule(this))
+            .activityModule(ActivityModule())
             .build()
 
         activityComponent.inject(this)

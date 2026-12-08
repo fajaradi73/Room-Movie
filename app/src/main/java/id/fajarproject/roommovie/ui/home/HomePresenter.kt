@@ -20,11 +20,12 @@ import java.lang.reflect.Type
 /**
  * Create by Fajar Adi Prasetyo on 01/07/2020.
  */
-class HomePresenter : HomeContract.Presenter{
+class HomePresenter(
+    private val api : ApiServiceInterface = ApiServiceInterface.create()
+) : HomeContract.Presenter{
 
     private val subscriptions = CompositeDisposable()
     private lateinit var view: HomeContract.View
-    private val api : ApiServiceInterface = ApiServiceInterface.create()
     private lateinit var activity: Activity
 
     override fun loadDataLanguage() {

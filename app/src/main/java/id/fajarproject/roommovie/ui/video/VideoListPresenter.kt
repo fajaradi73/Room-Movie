@@ -1,6 +1,7 @@
 package id.fajarproject.roommovie.ui.video
 
 import android.app.Activity
+import id.fajarproject.roommovie.api.ApiServiceInterface
 import id.fajarproject.roommovie.models.Videos
 import id.fajarproject.roommovie.ui.base.BasePresenter
 import id.fajarproject.roommovie.util.Constant
@@ -12,7 +13,9 @@ import io.reactivex.schedulers.Schedulers
  * Create by Fajar Adi Prasetyo on 12/07/2020.
  */
 
-class VideoListPresenter : VideoListContract.Presenter,BasePresenter() {
+class VideoListPresenter(
+    api: ApiServiceInterface = ApiServiceInterface.create()
+) : VideoListContract.Presenter, BasePresenter(api) {
     lateinit var view: VideoListContract.View
 
     override fun loadData(idMovie: Int, isMovie: Boolean) {

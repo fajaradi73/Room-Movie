@@ -14,11 +14,12 @@ import io.reactivex.schedulers.Schedulers
 /**
  * Create by Fajar Adi Prasetyo on 03/07/2020.
  */
-class SearchPresenter : SearchContract.Presenter {
+class SearchPresenter(
+    private val api : ApiServiceInterface = ApiServiceInterface.create()
+) : SearchContract.Presenter {
 
     private val subscriptions = CompositeDisposable()
     private lateinit var view: SearchContract.View
-    private val api : ApiServiceInterface = ApiServiceInterface.create()
     private lateinit var activity : Activity
 
     override fun checkData(page: Int, search: String, status: String) {

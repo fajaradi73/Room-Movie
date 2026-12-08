@@ -1,6 +1,7 @@
 package id.fajarproject.roommovie.ui.discover
 
 import android.app.Activity
+import id.fajarproject.roommovie.api.ApiServiceInterface
 import id.fajarproject.roommovie.models.Movie
 import id.fajarproject.roommovie.ui.base.BasePresenter
 import id.fajarproject.roommovie.util.Constant
@@ -12,7 +13,9 @@ import io.reactivex.schedulers.Schedulers
 /**
  * Create by Fajar Adi Prasetyo on 16/07/2020.
  */
-class DiscoverPresenter : BasePresenter(),DiscoverContract.Presenter {
+class DiscoverPresenter(
+    api: ApiServiceInterface = ApiServiceInterface.create()
+) : BasePresenter(api), DiscoverContract.Presenter {
 
     lateinit var view: DiscoverContract.View
 

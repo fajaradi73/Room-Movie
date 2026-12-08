@@ -101,7 +101,7 @@ class WebViewActivity : AppCompatActivity() {
 
     private fun injectDependency() {
         val activityComponent = DaggerActivityComponent.builder()
-            .activityModule(ActivityModule(this))
+            .activityModule(ActivityModule())
             .build()
 
         activityComponent.inject(this)

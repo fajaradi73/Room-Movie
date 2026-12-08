@@ -3,8 +3,11 @@ package id.fajarproject.roommovie.di.module
 import android.app.Activity
 import dagger.Module
 import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.components.ActivityComponent
 import id.fajarproject.roommovie.ui.credits.CreditsContract
 import id.fajarproject.roommovie.ui.credits.CreditsPresenter
+import id.fajarproject.roommovie.ui.discover.DiscoverActivity
 import id.fajarproject.roommovie.ui.discover.DiscoverContract
 import id.fajarproject.roommovie.ui.discover.DiscoverPresenter
 import id.fajarproject.roommovie.ui.home.HomeContract
@@ -31,10 +34,11 @@ import id.fajarproject.roommovie.ui.video.VideoListPresenter
  * Create by Fajar Adi Prasetyo on 01/07/2020.
  */
 @Module
-class ActivityModule(private var activity: Activity) {
+@InstallIn(ActivityComponent::class)
+class ActivityModule() {
 
     @Provides
-    fun provideActivity(): Activity {
+    fun provideActivity(activity: Activity): Activity {
         return activity
     }
 

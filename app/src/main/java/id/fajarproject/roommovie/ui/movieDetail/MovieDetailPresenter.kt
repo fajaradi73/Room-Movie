@@ -14,11 +14,12 @@ import io.reactivex.schedulers.Schedulers
 /**
  * Create by Fajar Adi Prasetyo on 07/07/2020.
  */
-class MovieDetailPresenter : MovieDetailContract.Presenter {
+class MovieDetailPresenter(
+    private val api : ApiServiceInterface = ApiServiceInterface.create()
+) : MovieDetailContract.Presenter {
 
     private val subscriptions = CompositeDisposable()
     private lateinit var view: MovieDetailContract.View
-    private val api : ApiServiceInterface = ApiServiceInterface.create()
     private lateinit var activity: Activity
 
     override fun loadData(id : Int) {

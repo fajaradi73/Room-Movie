@@ -8,8 +8,9 @@ import io.reactivex.disposables.CompositeDisposable
 /**
  * Create by Fajar Adi Prasetyo on 12/07/2020.
  */
-open class BasePresenter {
-    val subscriptions = CompositeDisposable()
+open class BasePresenter(
     val api : ApiServiceInterface = ApiServiceInterface.create()
+) {
+    val subscriptions = CompositeDisposable()
     lateinit var activity: Activity
 }

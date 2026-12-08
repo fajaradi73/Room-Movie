@@ -13,12 +13,13 @@ import io.reactivex.schedulers.Schedulers
 /**
  * Create by Fajar Adi Prasetyo on 06/07/2020.
  */
-class TvListPresenter : TvListContract.Presenter{
+class TvListPresenter(
+    private val api : ApiServiceInterface = ApiServiceInterface.create()
+) : TvListContract.Presenter{
 
     private val subscriptions = CompositeDisposable()
     private lateinit var view: TvListContract.View
     private lateinit var activity: Activity
-    private val api : ApiServiceInterface = ApiServiceInterface.create()
 
     override fun loadData(page: Int, status: String) {
         if (page == 1){

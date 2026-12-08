@@ -1,6 +1,7 @@
 package id.fajarproject.roommovie.ui.credits
 
 import android.app.Activity
+import id.fajarproject.roommovie.api.ApiServiceInterface
 import id.fajarproject.roommovie.models.Credits
 import id.fajarproject.roommovie.ui.base.BasePresenter
 import id.fajarproject.roommovie.util.Constant
@@ -13,7 +14,9 @@ import io.reactivex.schedulers.Schedulers
  * Create by Fajar Adi Prasetyo on 20/07/2020.
  */
 
-class CreditsPresenter : BasePresenter(),CreditsContract.Presenter {
+class CreditsPresenter(
+    api: ApiServiceInterface = ApiServiceInterface.create()
+) : BasePresenter(api), CreditsContract.Presenter {
     lateinit var view: CreditsContract.View
 
     override fun checkData(isMovie: Boolean,id : Int): Observable<Credits> {
